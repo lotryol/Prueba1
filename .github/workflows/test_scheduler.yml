@@ -1,0 +1,21 @@
+name: Test Scheduler
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-59/5 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Verify scheduler
+        run: |
+          echo "Scheduler funcionando"
+          echo "Trigger: ${{ github.event_name }}"
+          date -u
